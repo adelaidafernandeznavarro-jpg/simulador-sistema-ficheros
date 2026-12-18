@@ -108,6 +108,11 @@ int main(){
             continue;
         }
 
+        if (strcmp(orden,"copy")==0) {
+            Copiar(directorio, &ext_blq_inodos, &ext_bytemaps, &ext_superblock, memdatos, argumento1, argumento2, fent);
+            continue;
+        }
+
         /*
         //...
         // Escritura de metadatos en comandos rename, remove, copy     
@@ -312,12 +317,87 @@ int Borrar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_BYTE_MAPS *e
     return 0;
 }
 
-int Copiar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos,
-           EXT_BYTE_MAPS *ext_bytemaps, EXT_SIMPLE_SUPERBLOCK *ext_superblock,
-           EXT_DATOS *memdatos, char *nombreorigen, char *nombredestino,  FILE *fich){
+int Copiar(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, EXT_BYTE_MAPS *ext_bytemaps, EXT_SIMPLE_SUPERBLOCK *ext_superblock, EXT_DATOS *memdatos, char *nombreorigen, char *nombredestino,  FILE *fich){
+    int no_dir_org = BuscaFich(directorio, inodos, nombreorigen);
+    int no_dir_nvo = BuscaFich(directorio, inodos, nombredestino);
+    int no_inodo_org, no_bloques, no_inodo_nvo, blq_org, blq_nvo;
 
+    //revisar argumentos
+    if(no_dir_org == -1){
+        printf("ERROR: Fichero %s no encontrado.\n", nombreorigen);
+        return -1;
+    } else if(no_dir_nvo != -1){
+        printf("ERROR: Fichero %s ya existe.\n", nombredestino);
+        return -1;
+    }
+
+    //revisare espacio libre
+    if(ext_superblock->s_free_inodes_count < 1){
+        printf("ERROR: No queda espacio en el dispositivo.\n");
+        return -1;
+    }
+
+    no_inodo_org = directorio[no_dir_org].dir_inodo;
+    no_bloques = 0;
+    for (int i = 0; i < MAX_NUMS_BLOQUE_INODO; i++){
+        if(inodos->blq_inodos[no_inodo_org].i_nbloque[i] != NULL_BLOQUE){
+            no_bloques ++;
+        }
+    } 
+
+    if(no_bloques > ext_superblock->s_free_blocks_count){
+        printf("ERROR: No queda espacio en el dispositivo.\n");
+        return -1;
+    }
+
+    //editar superbloque
+    ext_superblock->s_free_blocks_count -= no_bloques;
+    ext_superblock->s_free_inodes_count --;
+
+    //limpiar inodo
+    for(int i = 0; i < MAX_NUMS_BLOQUE_INODO; i++){
+        inodos->blq_inodos[no_inodo_nvo].i_nbloque[i] = NULL_INODO;
+    }
+
+    //editar bytemaps
+    for(int i = 0; i < MAX_INODOS; i++){
+        if(ext_bytemaps->bmap_inodos[i] == 0){
+            no_inodo_nvo = i;
+            ext_bytemaps->bmap_inodos[no_inodo_nvo] = 1;
+            break;
+        }
+    }
+    for(int i = 0; i < no_bloques; i++){
+        for(int j = PRIM_BLOQUE_DATOS; j < MAX_BLOQUES_DATOS; j++){
+            if(ext_bytemaps->bmap_bloques[j] == 0){
+                inodos->blq_inodos[no_inodo_nvo].i_nbloque[i] = j;
+                ext_bytemaps->bmap_bloques[j] = 1;
+                break;
+            }
+        }
+    }
+
+    //editar inodo
+    inodos->blq_inodos[no_inodo_nvo].size_fichero = inodos->blq_inodos[no_inodo_org].size_fichero;
+
+    //añadir a dir 
+    for(int i = 0; i < MAX_FICHEROS; i++){
+        if(directorio[i].dir_inodo == NULL_INODO){
+            strcpy(directorio[i].dir_nfich, nombredestino);
+            directorio[i].dir_inodo = no_inodo_nvo;
+            break;
+        }
+    }
     
-    return -1;
+    //copiar bloques 
+    for(int i = 0; i < no_bloques; i++){
+        blq_org = inodos->blq_inodos[no_inodo_org].i_nbloque[i];
+        blq_nvo = inodos->blq_inodos[no_inodo_nvo].i_nbloque[i];
+
+        memdatos[blq_nvo - PRIM_BLOQUE_DATOS] = memdatos[blq_org - PRIM_BLOQUE_DATOS];
+    }
+
+    return 0;
 }
 
 void Grabarinodosydirectorio(EXT_ENTRADA_DIR *directorio, EXT_BLQ_INODOS *inodos, FILE *fich){}
