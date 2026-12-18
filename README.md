@@ -34,11 +34,15 @@ fichero binario `particion.bin`.
 
 
 
+
+
 COMPILACION Y EJECUCION:
 
   gcc simul_ext.c -o simul_ext
 
   ./simul_ext
+
+
 
 
 
