@@ -33,7 +33,7 @@ que implementa un simulador de un sistema deficheros ext simplificado sobre el
 fichero binario `particion.bin`.
 
 
-
+----------------------------------------------------------------
 
 
 COMPILACION Y EJECUCION:
@@ -43,7 +43,7 @@ COMPILACION Y EJECUCION:
   ./simul_ext
 
 
-
+----------------------------------------------------------------
 
 
 COMANDOS IMPLEMENTADOS:
