@@ -26,11 +26,11 @@ ENLACE AL VIDEO EXPLICATIVO:
 
 DESCRIPCION:
 
-Este repositorio contiene el codigo fuente `simul_ext.c` (junto
+Este repositorio contiene el codigo fuente `simul_ext.c` (junto con `cabeceras.h`), 
 
-con `cabeceras.h`), que implementa un simulador de un sistema de
+que implementa un simulador de un sistema deficheros ext simplificado sobre el 
 
-ficheros ext simplificado sobre el fichero binario `particion.bin`.
+fichero binario `particion.bin`.
 
 
 
