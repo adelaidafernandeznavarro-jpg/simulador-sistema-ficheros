@@ -46,9 +46,7 @@ COMANDOS IMPLEMENTADOS:
 
 - info      : Muestra la informacion del superbloque.
 
-- bytemaps  : Muestra el bytemap de inodos y los 25 primeros
-
-              elementos del bytemap de bloques.
+- bytemaps  : Muestra el bytemap de inodos y los 25 primeros elementos del bytemap de bloques.
 
 - dir       : Lista los ficheros, tamaño, inodo y bloques.
 
