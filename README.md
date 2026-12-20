@@ -35,6 +35,23 @@ fichero binario `particion.bin`.
 
 ----------------------------------------------------------------
 
+TABLA DE APARTADOS DE EVALUACIÓN:
+
+|  Apartado  |  Realizado  |  Observaciones  |
+|  ---  |  ---  |  ---  |
+|  Lectura de particion.bin y carga de estructuras  |  Sí  |  ---  |
+|  Comprobación de comandos  |  Sí  |  ---  |
+|  info  |  Sí  |  ---  |
+|  bytemaps  |  Sí  |  ---  |
+|  dir  |  Sí  |  ---  |
+|  rename  |  Sí  |  ---  |
+|  imprimir  |  Sí  |  ---  |
+|  remove  |  Sí  |  ---  |
+|  copy  |  Sí  |  ---  |
+|  Grabado en participacion.bin y salir  |  Sí  |  ---  |
+
+----------------------------------------------------------------
+
 
 COMPILACION Y EJECUCION:
 
