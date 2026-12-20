@@ -44,6 +44,20 @@ COMPILACION Y EJECUCION:
 
 
 ----------------------------------------------------------------
+TABLA DE APARTADOS DE EVALUACIÓN:
+
+| Apartado | Realizado | Observaciones
+|---|---|---|
+| Lectura de particion.bin y carga de estructuras | Sí | O |
+|---|---|---|
+|---|---|---|
+|---|---|---|
+|---|---|---|
+|---|---|---|
+|---|---|---|
+|---|---|---|
+|---|---|---|
+----------------------------------------------------------------
 
 
 COMANDOS IMPLEMENTADOS:
