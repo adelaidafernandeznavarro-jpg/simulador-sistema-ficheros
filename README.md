@@ -18,7 +18,7 @@ INTEGRANTES DEL EQUIPO:
 
 ENLACE AL VIDEO EXPLICATIVO:
 
-- [https://drive.google.com/file/d/1mN1M30I6B8Zh13PBwCVIa0x3joVnXOIP/view?usp=drive_link]
+- https://drive.google.com/file/d/1Fu7HQZz9xElQiW83qPuXQhbNx5N-yIzH/view?usp=drive_link
 
 
 
